@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Book Hair By My POV — choose your style, pick a time, and pay a 10% deposit to secure your appointment."
+    />
+    <title>Book Your Appointment | Hair By My POV</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Outfit:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link header-brand" href="index.html">
+          <img class="logo-img" src="assets/logo.png" width="72" height="72" alt="Hair By My POV logo" />
+          <span class="brand-text">
+            <strong>Hair By My POV</strong>
+            <span>Fort Lauderdale, FL · Est. 2025</span>
+          </span>
+        </a>
+        <nav class="nav-main nav-main--full" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="styles-catalog.html">Styles</a>
+          <a href="about.html">About</a>
+          <a href="gallery.html">Gallery</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="booking.html">Book Now</a>
+          <a class="header-lookup" href="booking-lookup.html">Lookup Booking</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container page-hero">
+        <h1>Book your appointment</h1>
+        <p>
+          Tell us about your hair, pick a slot, and review your estimate. A <strong>10% deposit</strong> is required to
+          secure your appointment; the balance is due at your visit.
+          <strong>At least 48 hours advance notice</strong> — same-day and next-day requests may not be available.
+          Need help? Text <a href="sms:+17542813697">(754) 281-3697</a>.
+        </p>
+      </div>
+
+      <div class="container booking-layout">
+        <form id="booking-form" class="booking-form-main" novalidate>
+          <section class="form-section">
+            <h2>Personal information</h2>
+            <div class="field">
+              <label for="full-name">Full name *</label>
+              <input id="full-name" name="full-name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="phone">Phone number *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="field">
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>Service details</h2>
+            <div class="field">
+              <label for="style-select">Choose service *</label>
+              <select id="style-select" name="style" required>
+                <option value="">Choose a service</option>
+              </select>
+              <small
+                >Pick your service here or
+                <a href="styles-catalog.html">browse our styles catalog</a> for photos of looks.</small
+              >
+            </div>
+            <div class="field booking-service-notes" aria-label="Service descriptions">
+              <p><strong>Quick weave — mixed blend:</strong> Mixed blend hair (human hair blend) combines real human hair and synthetic fibers.</p>
+              <p><strong>Quick weave &amp; Sew-In — 100% human:</strong> Hair is collected directly from the donor and has not undergone processing or chemical change.</p>
+              <p><strong>Wig install — come braided:</strong> Come with hair already braided down.</p>
+              <p><strong>Wig install + style:</strong> For any finished style other than a middle or side part.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hair-length">Hair length *</label>
+                <select id="hair-length" name="hair-length" required>
+                  <option value="medium">Medium (mid-back)</option>
+                  <option value="long">Long (lower back) · +$35</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hair-option">Hair option *</label>
+                <select id="hair-option" name="hair-option" required>
+                  <option value="synthetic">Synthetic hair (included)</option>
+                  <option value="human">Human hair (+$50)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prewash">Pre-wash service *</label>
+              <select id="prewash" name="prewash" required>
+                <option value="none">No pre-wash</option>
+                <option value="professional">Professional wash (+$20)</option>
+              </select>
+              <small>Professional wash and condition before styling (recommended for best results).</small>
+            </div>
+
+            <div class="field">
+              <label for="photo-hair">Current hair photo *</label>
+              <input id="photo-hair" name="photo-hair" type="file" accept="image/*" required />
+              <small>Clear, recent photo of your natural hair — helps us prepare for your service.</small>
+              <div id="photo-hair-preview" class="file-preview" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+              <label for="photo-ref">Reference image (optional)</label>
+              <input id="photo-ref" name="photo-ref" type="file" accept="image/*" />
+              <div id="photo-ref-preview" class="file-preview" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Additional notes (optional)</label>
+              <textarea id="notes" name="notes" placeholder="Allergies, part preferences, timing…"></textarea>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>Appointment details</h2>
+            <p class="field">
+              <small
+                >Booking information: appointments require at least 48 hours notice when booking online. For urgent
+                requests, text <a href="sms:+17542813697">(754) 281-3697</a>.</small
+              >
+            </p>
+            <div class="appointment-calendar">
+              <div class="booking-calendar" id="booking-calendar">
+                <div class="booking-calendar__header">
+                  <button type="button" class="booking-calendar__nav" id="booking-cal-prev" aria-label="Previous month">
+                    &lt;
+                  </button>
+                  <h3 class="booking-calendar__month" id="booking-cal-month">Month</h3>
+                  <button type="button" class="booking-calendar__nav" id="booking-cal-next" aria-label="Next month">&gt;</button>
+                </div>
+                <div class="booking-calendar__weekdays" aria-hidden="true">
+                  <span>Sun</span>
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                </div>
+                <div class="booking-calendar__grid" id="booking-cal-grid" role="grid"></div>
+                <p class="booking-calendar__selected" id="booking-cal-selected">Selected date: none</p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="appointment-date">Select date *</label>
+              <input id="appointment-date" name="appointment-date" type="date" required class="visually-hidden" />
+            </div>
+            <p class="field">
+              <strong>Estimated duration:</strong> <span id="duration-est">TBD</span>
+            </p>
+
+            <div class="field">
+              <label>Available time slots *</label>
+              <div class="slot-legend">
+                <span><span class="dot dot-open" aria-hidden="true"></span> Available</span>
+                <span><span class="dot dot-limited" aria-hidden="true"></span> Limited</span>
+                <span><span class="dot dot-full" aria-hidden="true"></span> Fully booked</span>
+              </div>
+              <div id="time-slots" class="time-slots"></div>
+              <small id="slot-hint">Select a date to see time slots.</small>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>Pricing</h2>
+            <p>
+              <strong>Total price:</strong> <span id="line-total">$0.00</span><br />
+              <strong>Add-ons &amp; adjustments:</strong> <span id="line-addons">$0.00</span> · Base service:
+              <span id="line-subtotal">$0.00</span>
+            </p>
+            <p>
+              <strong>Required deposit (10%):</strong> <span id="line-deposit">$0.00</span>
+            </p>
+            <p class="deposit-note">
+              A deposit is required to secure your appointment. The remaining balance is due at the time of service.
+            </p>
+            <div class="alert" role="alert">
+              Reminder: All deposits are non-refundable. Final price may be adjusted after consultation.
+            </div>
+
+            <div class="field promo-field">
+              <label for="promo-code">Promo code (optional)</label>
+              <input id="promo-code" name="promo-code" type="text" placeholder="Try MYPOV10 for demo (10% off service)" />
+              <small>Demo code only — replace with real campaigns when you launch payments.</small>
+            </div>
+          </section>
+
+          <section class="form-section hidden" id="payment-section" aria-hidden="true">
+            <h2>Payment</h2>
+            <p>The secure payment form will load here after all required booking details are complete.</p>
+            <div class="payment-placeholder">
+              <p><strong>Name:</strong> <span id="pay-name-preview">—</span></p>
+              <p><strong>Email:</strong> <span id="pay-email-preview">—</span></p>
+              <p>
+                Connect Stripe Checkout, Square, or PayPal — placeholder until your merchant account is linked.
+              </p>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div id="booking-feedback" class="booking-feedback" role="status" aria-live="polite" hidden></div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.05rem">
+              Submit booking request
+            </button>
+          </section>
+        </form>
+
+        <aside class="pricing-sidebar" aria-label="Estimate summary">
+          <h3>Your estimate</h3>
+          <div class="price-line">
+            <span>Base service</span>
+            <span id="side-subtotal">$0.00</span>
+          </div>
+          <div class="price-line">
+            <span>Add-ons / promo</span>
+            <span id="side-addons">$0.00</span>
+          </div>
+          <div class="price-line total">
+            <span>Estimated total</span>
+            <span id="side-total">$0.00</span>
+          </div>
+          <div class="price-line deposit">
+            <span>Deposit due (10%)</span>
+            <span id="side-deposit">$0.00</span>
+          </div>
+          <p class="deposit-note">Deposit holds your slot; bring the remainder to your appointment.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="footer-brand__link" href="index.html">
+              <img
+                class="footer-brand__logo"
+                src="assets/logo.png"
+                width="80"
+                height="80"
+                alt="Hair By My POV logo"
+                decoding="async"
+              />
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">Hair By My POV</span>
+                <span class="footer-brand__tagline">Protective styles · Your vision · Confidence</span>
+                <span class="footer-brand__meta">Fort Lauderdale, FL · Est. 2025</span>
+              </span>
+            </a>
+            <p class="footer-brand__address">Traveling hairstylist · Fort Lauderdale, FL</p>
+            <p class="footer-social">
+              <a href="https://www.instagram.com/hairbymypov_" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact</h3>
+            <p><a href="sms:+17542813697">Text to book</a> · <a href="tel:+17542813697">(754) 281-3697</a></p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Explore</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="styles-catalog.html">Style catalog</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="booking.html">Book appointment</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>
+          &copy; 2026 Hair By My POV. All rights reserved.
+          <a
+            class="footer-admin-link"
+            href="#"
+            onclick="var c=window.prompt('Enter admin code'); if(c==='0000'){window.location.href='admin.html?code=0000';} else if(c){window.alert('Incorrect code');} return false;"
+            >Admin</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/google-calendar-config.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-config.local.js"></script>
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+      const c = window.__HAIRBYMYPOV_SUPABASE;
+      if (c && c.url && c.anonKey) {
+        window.hairbymypovSupabaseClient = createClient(c.url, c.anonKey);
+      }
+    </script>
+    <script defer src="js/booking.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("booking-form");
+        var nameEl = document.getElementById("full-name");
+        var emailEl = document.getElementById("email");
+        var payName = document.getElementById("pay-name-preview");
+        var payEmail = document.getElementById("pay-email-preview");
+        function syncPayPreview() {
+          if (payName) payName.textContent = nameEl && nameEl.value ? nameEl.value : "—";
+          if (payEmail) payEmail.textContent = emailEl && emailEl.value ? emailEl.value : "—";
+        }
+        if (form) {
+          form.addEventListener("input", syncPayPreview);
+          syncPayPreview();
+        }
+      })();
+    </script>
+  </body>
+</html>

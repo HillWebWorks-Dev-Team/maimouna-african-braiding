@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Lookup your booking at Hair By My POV. Search by name and email or phone to view, cancel, or reschedule."
+    />
+    <title>Lookup Booking | Hair By My POV</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Outfit:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link header-brand" href="index.html">
+          <img class="logo-img" src="assets/logo.png" width="72" height="72" alt="Hair By My POV logo" />
+          <span class="brand-text">
+            <strong>Hair By My POV</strong>
+            <span>Fort Lauderdale, FL · Est. 2025</span>
+          </span>
+        </a>
+        <nav class="nav-main nav-main--full" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="styles-catalog.html">Styles</a>
+          <a href="about.html">About</a>
+          <a href="gallery.html">Gallery</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="booking.html">Book Now</a>
+          <a class="header-lookup" href="booking-lookup.html" aria-current="page">Lookup Booking</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container page-hero">
+        <h1>Lookup your booking</h1>
+        <p>Search using your full name and the same email or phone used during booking.</p>
+      </div>
+
+      <section class="section section-alt">
+        <div class="container lookup-wrap">
+          <form id="lookup-form" class="lookup-form" novalidate>
+            <div class="field">
+              <label for="lookup-name">Full name *</label>
+              <input id="lookup-name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="lookup-contact">Email or phone *</label>
+              <input id="lookup-contact" type="text" autocomplete="email tel" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Find my booking</button>
+          </form>
+          <p class="lookup-note">Need help? Text <a href="sms:+17542813697">(754) 281-3697</a>.</p>
+          <div id="lookup-feedback" class="booking-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="lookup-results" class="lookup-results"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="footer-brand__link" href="index.html">
+              <img
+                class="footer-brand__logo"
+                src="assets/logo.png"
+                width="80"
+                height="80"
+                alt="Hair By My POV logo"
+                decoding="async"
+              />
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">Hair By My POV</span>
+                <span class="footer-brand__tagline">Protective styles · Your vision · Confidence</span>
+                <span class="footer-brand__meta">Fort Lauderdale, FL · Est. 2025</span>
+              </span>
+            </a>
+            <p class="footer-brand__address">Traveling hairstylist · Fort Lauderdale, FL</p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact</h3>
+            <p><a href="sms:+17542813697">Text to book</a> · <a href="tel:+17542813697">(754) 281-3697</a></p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Explore</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="styles-catalog.html">Style catalog</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="booking.html">Book appointment</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>
+          &copy; 2026 Hair By My POV. All rights reserved.
+          <a
+            class="footer-admin-link"
+            href="#"
+            onclick="var c=window.prompt('Enter admin code'); if(c==='0000'){window.location.href='admin.html?code=0000';} else if(c){window.alert('Incorrect code');} return false;"
+            >Admin</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-config.local.js"></script>
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+      const c = window.__HAIRBYMYPOV_SUPABASE;
+      if (c && c.url && c.anonKey) {
+        window.hairbymypovSupabaseClient = createClient(c.url, c.anonKey);
+      }
+    </script>
+    <script defer src="js/booking-lookup.js"></script>
+  </body>
+</html>

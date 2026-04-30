@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Admin dashboard for Hair By My POV bookings." />
+    <title>Admin Dashboard | Hair By My POV</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Outfit:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="page-admin">
+    <div id="admin-gate" class="admin-gate" role="dialog" aria-modal="true" aria-labelledby="admin-gate-title">
+      <div class="admin-gate__card">
+        <h1 id="admin-gate-title">Admin Access</h1>
+        <p>Enter admin code to continue.</p>
+        <form id="admin-gate-form" class="admin-gate__form">
+          <label for="admin-code">Access code</label>
+          <input id="admin-code" type="password" inputmode="numeric" autocomplete="one-time-code" required />
+          <button type="submit" class="btn btn-primary">Open dashboard</button>
+          <p id="admin-gate-error" class="admin-gate__error" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link header-brand" href="index.html">
+          <img class="logo-img" src="assets/logo.png" width="72" height="72" alt="Hair By My POV logo" />
+          <span class="brand-text">
+            <strong>Hair By My POV</strong>
+            <span>Fort Lauderdale, FL · Admin</span>
+          </span>
+        </a>
+        <nav class="nav-main nav-main--full" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="styles-catalog.html">Styles</a>
+          <a href="about.html">About</a>
+          <a href="gallery.html">Gallery</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="booking.html">Book Now</a>
+          <a class="header-lookup" href="booking-lookup.html">Lookup Booking</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container page-hero">
+        <h1>Booking Management</h1>
+        <p>Live stats, service trends, client breakdowns, and appointment calendar.</p>
+      </div>
+
+      <section class="section section-alt">
+        <div class="container admin-controls">
+          <div class="admin-control">
+            <label for="admin-range">Date range</label>
+            <select id="admin-range">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="365">Last 12 months</option>
+              <option value="all">All time</option>
+            </select>
+          </div>
+          <div class="admin-control">
+            <label for="admin-month">Calendar month</label>
+            <input id="admin-month" type="month" />
+          </div>
+          <button id="admin-refresh" class="btn btn-outline" type="button">Refresh</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="admin-loading" class="admin-banner">Loading booking metrics...</div>
+          <div id="admin-error" class="admin-banner admin-banner--error" hidden></div>
+
+          <div class="admin-kpis" id="admin-kpis"></div>
+
+          <div class="admin-grid-2">
+            <article class="admin-panel">
+              <h2>Popular Services</h2>
+              <div id="admin-services" class="admin-list"></div>
+            </article>
+            <article class="admin-panel">
+              <h2>Top Clients</h2>
+              <div id="admin-clients" class="admin-list"></div>
+            </article>
+          </div>
+
+          <div class="admin-grid-2">
+            <article class="admin-panel">
+              <h2>Bookings by Day</h2>
+              <div id="admin-days" class="admin-list"></div>
+            </article>
+            <article class="admin-panel">
+              <h2>Options Breakdown</h2>
+              <div id="admin-options" class="admin-list"></div>
+            </article>
+          </div>
+
+          <article class="admin-panel">
+            <h2>Upcoming Appointments</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="admin-upcoming-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Slot</th>
+                    <th>Client</th>
+                    <th>Style</th>
+                    <th>Phone</th>
+                    <th>Deposit</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="admin-panel">
+            <h2>Recent Booking Requests</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="admin-recent-table">
+                <thead>
+                  <tr>
+                    <th>Created</th>
+                    <th>Client</th>
+                    <th>Email</th>
+                    <th>Style</th>
+                    <th>Total</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="admin-panel">
+            <h2>Calendar</h2>
+            <div id="admin-calendar" class="admin-calendar"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="footer-brand__link" href="index.html">
+              <img
+                class="footer-brand__logo"
+                src="assets/logo.png"
+                width="80"
+                height="80"
+                alt="Hair By My POV logo"
+                decoding="async"
+              />
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">Hair By My POV</span>
+                <span class="footer-brand__tagline">Protective styles · Your vision · Confidence</span>
+                <span class="footer-brand__meta">Fort Lauderdale, FL · Est. 2025</span>
+              </span>
+            </a>
+            <p class="footer-brand__address">Traveling hairstylist · Fort Lauderdale, FL</p>
+            <p class="footer-social">
+              <a href="https://www.instagram.com/hairbymypov_" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact</h3>
+            <p><a href="sms:+17542813697">Text to book</a> · <a href="tel:+17542813697">(754) 281-3697</a></p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Explore</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="styles-catalog.html">Style catalog</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="booking.html">Book appointment</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>
+          &copy; 2026 Hair By My POV. All rights reserved. <span class="footer-admin-note">Admin dashboard.</span>
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-config.local.js"></script>
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+      const c = window.__HAIRBYMYPOV_SUPABASE;
+      if (c && c.url && c.anonKey) {
+        window.hairbymypovSupabaseClient = createClient(c.url, c.anonKey);
+      }
+    </script>
+    <script defer src="js/admin-dashboard.js"></script>
+  </body>
+</html>
