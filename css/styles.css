@@ -860,6 +860,21 @@ a:hover {
   display: block;
 }
 
+.style-card__media--brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+}
+
+.style-card__media--brand img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: min(220px, 50vw);
+  object-fit: contain;
+}
+
 .style-card__body {
   padding: 1.25rem 1.5rem 1.5rem;
   flex: 1;
@@ -1683,6 +1698,25 @@ a:hover {
   display: block;
 }
 
+.catalog-photo-card__media--brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+}
+
+.catalog-photo-card__media--brand img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: min(200px, 48vw);
+  object-fit: contain;
+}
+
+.catalog-photo-grid--services .catalog-photo-card__media--brand img {
+  max-height: min(200px, 36vw);
+}
+
 .catalog-photo-card__body {
   padding: 1rem 1.15rem 1.15rem;
   flex: 1;
@@ -2354,6 +2388,12 @@ a:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.style-detail-carousel__slide img.style-detail-carousel__img--brand {
+  object-fit: contain;
+  padding: 2rem 1.75rem;
+  background: linear-gradient(145deg, #ebe8e2 0%, #d6cfc4 100%);
 }
 
 .style-detail-carousel__btn {
