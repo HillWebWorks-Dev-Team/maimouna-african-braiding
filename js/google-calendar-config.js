@@ -1,5 +1,5 @@
 /**
- * Google Calendar used for Hair By My POV (appointments calendar).
+ * Google Calendar used for Maimouna's African hair braiding (appointments calendar).
  * The ID is not a secret; API access still requires OAuth/backend. When you add a
  * Supabase Edge Function for FreeBusy, set availabilityUrl to that function's URL.
  */

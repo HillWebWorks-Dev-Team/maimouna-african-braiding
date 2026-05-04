@@ -1,20 +1,23 @@
-/* Hair By My POV — taupe greige + champagne gold (logo-inspired) */
+/* Maimouna's African hair braiding — hot pink + clean white + blue CTA (social-style) */
 
 :root {
-  --gold: #b89762;
-  --gold-light: #dcc9a8;
-  --gold-dark: #6e583a;
-  --ink: #252220;
-  --cream: #efebe6;
-  --muted: #5e5954;
-  --muted-soft: #6f6a65;
-  --gold-heading: #a68954;
-  --hero-gold: #d4bc84;
-  --hero-gold-deep: #8f7349;
+  /* Reuse “gold” token names so existing rules map to the new pink palette */
+  --gold: #e91e8c;
+  --gold-light: #ff6eb3;
+  --gold-dark: #9c1458;
+  --ink: #1a1a1a;
+  --cream: #fff5fa;
+  --muted: #4a4a4a;
+  --muted-soft: #5c5c5c;
+  --gold-heading: #c2186b;
+  --hero-gold: #ff4da6;
+  --hero-gold-deep: #c51162;
   --white: #ffffff;
+  --cta-blue: #1877f2;
+  --cta-blue-dark: #0d5fbd;
   --font-script: "Dancing Script", cursive;
   --radius: 12px;
-  --shadow: 0 8px 32px rgba(37, 34, 32, 0.09);
+  --shadow: 0 8px 32px rgba(26, 26, 26, 0.1);
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Outfit", system-ui, sans-serif;
 }
@@ -77,9 +80,9 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 242, 237, 0.94);
+  background: rgba(255, 245, 250, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+  border-bottom: 1px solid rgba(233, 30, 140, 0.15);
 }
 
 .header-inner {
@@ -208,13 +211,14 @@ a:hover {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  color: var(--ink);
-  box-shadow: 0 4px 14px rgba(197, 160, 89, 0.35);
+  background: linear-gradient(180deg, #f0d88a 0%, #c9a84c 55%, #8f6a20 100%);
+  color: #1f1a0a;
+  box-shadow: 0 4px 16px rgba(180, 140, 40, 0.38);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(197, 160, 89, 0.45);
+  background: linear-gradient(180deg, #f5e09a 0%, #d4b255 55%, #9a742a 100%);
+  box-shadow: 0 6px 22px rgba(180, 140, 40, 0.5);
 }
 
 .btn-outline {
@@ -224,7 +228,7 @@ a:hover {
 }
 
 .btn-outline:hover {
-  background: rgba(197, 160, 89, 0.12);
+  background: rgba(233, 30, 140, 0.1);
 }
 
 /* Interior pages — simple lead */
@@ -259,14 +263,12 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: #060504;
-  /* Bottom layer: storefront photo (project root hero.png). Gradients keep nav + copy readable. */
+  background-color: #0e0408;
+  /* Pink tools on pink — darken so text stays readable */
   background-image:
-    linear-gradient(180deg, rgba(8, 6, 4, 0.26) 0%, rgba(5, 4, 3, 0.58) 52%, rgba(2, 2, 2, 0.72) 100%),
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(212, 188, 132, 0.1), transparent 52%),
-    radial-gradient(ellipse 70% 45% at 100% 80%, rgba(80, 60, 40, 0.18), transparent),
-    linear-gradient(168deg, rgba(12, 10, 8, 0.28) 0%, rgba(24, 20, 16, 0.14) 45%, rgba(7, 6, 5, 0.38) 100%),
-    url("../hero.png");
+    linear-gradient(180deg, rgba(20, 6, 14, 0.45) 0%, rgba(12, 4, 10, 0.65) 45%, rgba(6, 2, 6, 0.88) 100%),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 77, 166, 0.18), transparent 60%),
+    url("../assets/hero-bg.jpg");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -439,14 +441,14 @@ a:hover {
 }
 
 .hero-btn--nav {
-  background: linear-gradient(180deg, #ebe3d4 0%, var(--hero-gold) 45%, var(--hero-gold-deep) 100%);
-  color: #1f1d1b;
+  background: linear-gradient(180deg, #ffd6ec 0%, var(--hero-gold) 45%, var(--hero-gold-deep) 100%);
+  color: #1a0a12;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 .hero-btn--gold {
-  background: linear-gradient(180deg, #ebe3d4 0%, var(--hero-gold) 45%, var(--hero-gold-deep) 100%);
-  color: #1f1d1b;
+  background: linear-gradient(180deg, #ffd6ec 0%, var(--hero-gold) 45%, var(--hero-gold-deep) 100%);
+  color: #1a0a12;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
 }
 
@@ -849,14 +851,18 @@ a:hover {
 
 .style-card__media {
   aspect-ratio: 4 / 5;
-  background: linear-gradient(145deg, #ebe8e2 0%, #d6cfc4 100%);
+  background: #f5ede8;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .style-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center top;
   display: block;
 }
 
@@ -908,13 +914,13 @@ a:hover {
   background: var(--ink);
   border-radius: var(--radius);
   overflow: hidden;
-  min-height: 420px;
+  min-height: 500px;
   box-shadow: var(--shadow);
 }
 
 .video-embed iframe {
   width: 100%;
-  min-height: 420px;
+  min-height: 500px;
   border: 0;
 }
 
@@ -947,11 +953,11 @@ a:hover {
 }
 
 .reels-carousel__slide .video-embed {
-  min-height: 390px;
+  min-height: 500px;
 }
 
 .reels-carousel__slide .video-embed iframe {
-  min-height: 390px;
+  min-height: 500px;
 }
 
 .reels-carousel__btn {
@@ -987,6 +993,59 @@ a:hover {
   font-size: 0.9rem;
   color: var(--muted);
   margin-top: 1rem;
+}
+
+.ig-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  align-items: center;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.ig-spotlight__media img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 3px solid rgba(233, 30, 140, 0.25);
+}
+
+.ig-spotlight__title {
+  margin: 0 0 0.75rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ig-spotlight__lead {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+}
+
+.ig-spotlight__btn {
+  font-size: 1rem;
+}
+
+/* ——— Instagram reels carousel (same structure as v2) ——— */
+.video-embed {
+  background: var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 500px;
+  box-shadow: var(--shadow);
+}
+
+.video-embed iframe {
+  width: 100%;
+  min-height: 500px;
+  border: 0;
 }
 
 /* Visit & connect — card grid */
@@ -1687,14 +1746,18 @@ a:hover {
 
 .catalog-photo-card__media {
   aspect-ratio: 4 / 5;
-  background: linear-gradient(145deg, #ebe8e2 0%, #d6cfc4 100%);
+  background: #f5ede8;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .catalog-photo-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center top;
   display: block;
 }
 
@@ -2386,14 +2449,16 @@ a:hover {
 .style-detail-carousel__slide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center top;
   display: block;
+  background: #f5ede8;
 }
 
 .style-detail-carousel__slide img.style-detail-carousel__img--brand {
   object-fit: contain;
   padding: 2rem 1.75rem;
-  background: linear-gradient(145deg, #ebe8e2 0%, #d6cfc4 100%);
+  background: #f5ede8;
 }
 
 .style-detail-carousel__btn {
